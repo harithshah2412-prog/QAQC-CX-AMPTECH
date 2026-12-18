@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ===================================================================
+     CHANGE THIS ONE LINE: paste your web app link (it ends with /exec)
+     =================================================================== -->
+<script>var APP_URL = 'PASTE_YOUR_EXEC_LINK_HERE';</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QAQC/CX Amptech</title>
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QAQC/CX">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  (function () {
+    var ready = /^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL);
+    var fromHome = (window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      /[?&]source=homescreen/.test(location.search);
+    if (ready && fromHome) location.replace(APP_URL);
+  })();
+</script>
+<style>
+  :root { color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body {
+    font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color:#f3eeeb; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(900px 500px at 0% 100%, rgba(181,89,51,.18), rgba(181,89,51,0) 60%), #141414;
+  }
+  main { width:100%; max-width:420px; background:#282828; border:1px solid rgba(255,255,255,.05); border-radius:24px; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+  .head { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .head img { width:64px; height:64px; border-radius:16px; flex:none; }
+  h1 { font-size:22px; font-weight:600; margin:0; letter-spacing:-.01em; }
+  .sub { color:#a1887d; font-size:13.5px; margin:2px 0 0; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; border-radius:16px; background:#b55933; color:#fff; font-weight:600; text-decoration:none; font-size:16px; }
+  .steps { margin:20px 0 0; padding:16px; background:#1d1c1b; border-radius:16px; }
+  .steps h2 { font-size:14px; font-weight:600; margin:0 0 8px; }
+  .steps ol { margin:0; padding-left:20px; color:#cdbfb8; font-size:14px; }
+  .steps li + li { margin-top:4px; }
+  .steps + .steps { margin-top:10px; }
+  .warn { background:rgba(181,89,51,.16); color:#f0c2ad; border-radius:14px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+  .hidden { display:none; }
+  b { color:#f3eeeb; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="apple-touch-icon.png" alt="">
+    <div><h1>QAQC/CX Amptech</h1><p class="sub">Inspection photos</p></div>
+  </div>
+
+  <div id="warn" class="warn hidden">This launcher is not set up yet. Paste the web app link (ending with /exec) into index.html.</div>
+
+  <a id="open" class="btn" href="#">Open app</a>
+
+  <div id="ios" class="steps">
+    <h2>iPhone: add the icon to your Home Screen</h2>
+    <ol>
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap <b>Share</b> (the square with an arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    </ol>
+  </div>
+  <div id="android" class="steps">
+    <h2>Android: add the icon to your Home Screen</h2>
+    <ol>
+      <li>Open this page in <b>Chrome</b>.</li>
+      <li>Tap the <b>⋮</b> menu.</li>
+      <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li>
+    </ol>
+  </div>
+</main>
+<script>
+  var ready = /^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL);
+  var open = document.getElementById('open');
+  if (ready) { open.href = APP_URL; }
+  else { document.getElementById('warn').classList.remove('hidden'); open.classList.add('hidden'); }
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  if (isIOS) document.getElementById('android').classList.add('hidden');
+  if (isAndroid) document.getElementById('ios').classList.add('hidden');
+</script>
+</body>
+</html>
